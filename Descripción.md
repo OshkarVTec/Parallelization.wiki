@@ -21,3 +21,5 @@ Todo el proceso es controlado desde una GUI (interfaz gráfica) sencilla desarro
 - OpenMP: paralelismo en hilos por nodo
 - PyQt6: interfaz para ejecución y control
 - Ubuntu + VirtualBox + NFS: entorno distribuido
+
+[← Home](Home) | [Metodología →](Metodología)
