@@ -17,8 +17,8 @@ Diseñar e implementar un sistema distribuido de tres computadoras interconectad
 ## 📁 Índice
 
 - 📌 [Descripción del proyecto](Descripción)
-- ⚙️ [Metodología](2-Metodología)
-- 📊 [Resultados y análisis](3-Resultados)
-- ✅ [Conclusiones y aprendizajes](4-Conclusiones)
+- ⚙️ [Metodología](Metodología)
+- 📊 [Resultados y análisis](Resultados)
+- ✅ [Conclusiones y aprendizajes](Conclusiones)
 
 [← ] | [Descripción →](Descripción)
