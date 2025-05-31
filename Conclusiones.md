@@ -8,3 +8,5 @@
 - La automatización de métricas y logs permite evaluar el rendimiento sin intervención manual.
 
 💡 **Recomendación futura**: Agregar procesamiento en GPU (CUDA u OpenCL) para comparar contra CPU + OpenMP.
+
+[← Resultados](Resultados) | →
