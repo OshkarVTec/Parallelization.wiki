@@ -21,4 +21,4 @@ Diseñar e implementar un sistema distribuido de tres computadoras interconectad
 - 📊 [Resultados y análisis](Resultados)
 - ✅ [Conclusiones y aprendizajes](Conclusiones)
 
-[← ] | [Descripción →](Descripción)
+←  | [Descripción →](Descripción)
