@@ -13,3 +13,10 @@ Diseñar e implementar un sistema distribuido de tres computadoras interconectad
 - 📁 NFS para almacenamiento compartido
 - 🧰 Interfaz gráfica con PyQt6
 - 📊 Métricas de rendimiento (MIPS, Bytes/s)
+
+## 📁 Índice
+
+- 📌 [Descripción del proyecto](Descripción)
+- ⚙️ [Metodología](Metodología)
+- 📊 [Resultados y análisis](Resultados)
+- ✅ [Conclusiones y aprendizajes](Conclusiones)
