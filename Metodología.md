@@ -30,3 +30,5 @@ Condiciones de operación:
 3. Se ejecuta: `mpiexec -n 3 ./reto ./img/ 75`
 4. Cada nodo procesa un subconjunto de imágenes.
 5. Los resultados se guardan automáticamente.
+
+[← Metodología](Metodología) | [Resultados →](Resultados)
