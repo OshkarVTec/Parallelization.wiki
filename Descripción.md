@@ -1,10 +1,10 @@
-# 🎯 Descripción
+# 🎯 Detalles del reto
 
 ## Antecedentes
 
 Actualmente, se requiere de sistemas de almacenamiento y procesamiento de información que sean confiables, donde la razón costo beneficio, permita a las empresas mantenerse a la vanguardia sin problemas en operación y costo. Esto ha permitido el surgimiento de varias empresas a nivel mundial que ofrecen sus servicios de almacenamiento y procesamiento, siendo la de mayor preponderancia en el mercado, AWS. Sin embargo, para ciertas necesidades de empresas que comienzan operaciones o que sus necesidades no requieren del estado del arte en las características de los servicios básicos ofrecidos, se recomienda hacer uso de recursos locales de cómputo
 
-## Reto
+## Sistema a generar
 
 Este sistema permite aplicar transformaciones a imágenes BMP usando técnicas de procesamiento paralelo en clúster. Las imágenes son:
 
