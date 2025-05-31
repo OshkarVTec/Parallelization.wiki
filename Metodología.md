@@ -31,4 +31,4 @@ Condiciones de operación:
 4. Cada nodo procesa un subconjunto de imágenes.
 5. Los resultados se guardan automáticamente.
 
-[← Metodología](Metodología) | [Resultados →](Resultados)
+[← Descripción](Descripción) | [Resultados →](Resultados)
