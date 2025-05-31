@@ -26,3 +26,5 @@ El sistema automáticamente determina el número óptimo de hilos (`find_optimal
 | UBT (maestro)             | ¿?                    | ¿? s       | ¿?       |
 | oskar-VirtualBox          | ¿?                    | ¿? s       | ¿?       |
 | betoxalka-VirtualBox      | ¿?                    | ¿? s       | ¿?       |
+
+[← Metodología](Metodología) | [Conclusiones →](Conclusiones)
