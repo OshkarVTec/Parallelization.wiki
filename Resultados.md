@@ -1,6 +1,6 @@
-## 📈 Muestras finales
+# 📈 Muestras finales
 
-### 🔍 Métricas calculadas
+## 🔍 Métricas calculadas
 
 Archivo `calculate_total_time.py` estima:
 
@@ -9,17 +9,17 @@ Archivo `calculate_total_time.py` estima:
 - Instrucciones estimadas: ✅
 - MIPS (Millones de instrucciones por segundo): ✅
 
-### 📁 Ejemplo de `¿?`
+## 📁 Ejemplo de `¿?`
 
 - File: ¿?
 - Total pixels read: ¿?
 - Total pixels written: ¿?
 
-### 🧠 Optimización
+## 🧠 Optimización
 
 El sistema automáticamente determina el número óptimo de hilos (`find_optimal_threads()`), logrando mejor uso de recursos.
 
-### 📉 Comparativa
+## 📉 Comparativa
 
 | Nodo                      | Imágenes Procesadas | Tiempo Aprox | Núcleos |
 |---------------------------|----------------------|--------------|---------|
