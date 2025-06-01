@@ -1,4 +1,4 @@
-# 🎯 Detalles del reto
+# 🎯 Descripción del problema
 
 ## ⌛ Antecedentes
 
