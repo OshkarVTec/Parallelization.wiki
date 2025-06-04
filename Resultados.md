@@ -101,9 +101,9 @@ Esto asignó una cantidad equitativa entre los equipos tomando en cuenta su pote
 
 > Esta comparación permite observar que, aunque AWS evita costos iniciales, en el corto plazo representa una inversión mensual más alta. En cambio, el clúster local implica una mayor inversión al inicio, pero ofrece un costo operativo mensual considerablemente menor.
 
-## 🔍 Comparativa a 6 años: Clúster Local vs AWS
+## 🔍 Comparativa a 1 año: Clúster Local vs AWS
 
-A continuación se presenta una comparativa económica y de rendimiento entre la infraestructura propuesta basada en 3 computadoras locales (cluster distribuido) y una instancia EC2 tipo `c5.xlarge` en Amazon Web Services, evaluando su comportamiento y costo a lo largo de 6 años.
+A continuación se presenta una comparativa económica y de rendimiento entre la infraestructura propuesta basada en 3 computadoras locales (cluster distribuido) y una instancia EC2 tipo `c5.xlarge` en Amazon Web Services, evaluando su comportamiento y costo a lo largo de 1 año.
 
 |                     | Cluster Casero (3 PCs) | AWS EC2 (3 instancias)         |
 |---------------------|------------------------|--------------------------------|
@@ -124,7 +124,7 @@ A continuación se presenta una comparativa económica y de rendimiento entre la
 
 ### 📌 Interpretación
 
-- A pesar del gasto inicial, el **clúster distribuido resulta más rentable** a largo plazo (ahorro estimado: **$8,000 MXN** en 6 años).
+- A pesar del gasto inicial, el **clúster distribuido resulta más rentable** a largo plazo.
 - AWS permite escalabilidad y mantenimiento cero, pero su costo es recurrente y más alto.
 - El clúster local requiere un consumo energético moderado, compensado por su poder de procesamiento.
 - **El control total sobre el entorno y la privacidad de datos** son ventajas clave del clúster físico frente a soluciones en la nube.
