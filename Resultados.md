@@ -87,30 +87,40 @@ Esto asignó una cantidad equitativa entre los equipos tomando en cuenta su pote
 
 ## 🔬 Comparación contra AWS
 
-| Característica                     | AWS c5.xlarge          | Cluster (3 PC Gamer)        |
-|----------------------------------|------------------------|-----------------------------|
-| Núcleos vCPU                     | 4                      | 4 x 3 (12 en total)         |
-| Frecuencia base                  | 3.4 GHz                | 4.3 GHz (Ryzen 5)           |
-| RAM total                        | 8 GB                   | 32 GB por PC (96 GB total)  |
-| Costo estimado                   | ~$0.17 USD/hora        | ~$11,719 USD en hardware    |
-| Consumo eléctrico                | Bajo (~70W)            | Alto (~150W x3)             |
-| MIPS (estimado)                  | ~1.1 x 10³             | **2.35 x 10³**              |
+|                     | Cluster Casero (3 PCs) | AWS EC2 (3 instancias)         |
+|---------------------|------------------------|--------------------------------|
+| **Costo inicial**   | MXN$35,157             | MXN$0                          |
+| **Costo mensual**   | MXN$738                | MXN$8,308                      |
+| **Costo anual**     | MXN$8,858              | MXN$99,696                     |
+| **RAM total**       | 96 GB (32 GB c/u)      | 96 GB (32 GB c/u)              |
+| **Sistema Operativo** | Ubuntu 22.04         | Amazon Linux                   |
+| **Threads y Cores** | Variables según CPU    | 2 vCPU por instancia (6 total) |
+| **Almacenamiento**  | SSD 1TB por PC         | 100 GB EBS por instancia       |
+| **Control Total**   | Sí (acceso root)       | Parcial (según permisos AWS)   |
+| **Escalabilidad**   | Limitada físicamente   | Alta (Auto Scaling disponible) |
+
+> Esta comparación permite observar que, aunque AWS evita costos iniciales, en el corto plazo representa una inversión mensual más alta. En cambio, el clúster local implica una mayor inversión al inicio, pero ofrece un costo operativo mensual considerablemente menor.
 
 ## 🔍 Comparativa a 6 años: Clúster Local vs AWS
 
 A continuación se presenta una comparativa económica y de rendimiento entre la infraestructura propuesta basada en 3 computadoras locales (cluster distribuido) y una instancia EC2 tipo `c5.xlarge` en Amazon Web Services, evaluando su comportamiento y costo a lo largo de 6 años.
 
-| Concepto                               | Clúster Local (3 PCs Gaming)                        | AWS EC2 (Instancia c5.xlarge)                      |
-|----------------------------------------|-----------------------------------------------------|----------------------------------------------------|
-| **Costo inicial (hardware/software)**  | $35,157 MXN (3 PCs)                                 | $0 (modelo bajo demanda)                          |
-| **Costo mensual**                      | $0 software + $600 MXN energía aprox.               | ~$1,200 MXN mensuales (instancia + EBS base)     |
-| **Costo anual (sin amortización)**     | $7,200 MXN (energía)                                | $14,400 MXN                                       |
-| **Costo total en 6 años**              | **$35,157 + (6 × 7,200) = $78,357 MXN**              | **6 × 14,400 = $86,400 MXN**                      |
-| **MIPS estimado**                      | ~2,350 MIPS reales                                  | ~850–1,000 MIPS virtualizados                     |
-| **Consumo energético estimado**        | ~675W totales x 8 h/día                             | 95–120W virtualizado en servidor compartido       |
-| **kWh mensual aprox. (local)**         | (675W × 8 h × 30 días) ÷ 1000 = **162 kWh/mes**      | No disponible (cloud abstracta)                   |
-| **Costo energético en 6 años**         | 162 × 12 × 6 = **11,664 kWh ≈ $43,200 MXN**          | Incluido en costo mensual                        |
-| **Costo total real de operación**      | $35,157 (inicial) + $43,200 (energía) = **$78,357**  | $86,400 (sólo suscripción)                        |
+|                     | Cluster Casero (3 PCs) | AWS EC2 (3 instancias)         |
+|---------------------|------------------------|--------------------------------|
+| **Costo inicial**   | MXN$35,157             | MXN$0                          |
+| **Costo anual**     | MXN$8,858              | MXN$99,696                     |
+| **Costo en 6 años** | MXN$88,310             | MXN$599,000                    |
+| **Sistema Operativo** | Ubuntu 22.04         | Amazon Linux                   |
+| **Threads y Cores** | Personalizable (x3)    | x2gd.large: 2 vCPU × 3         |
+| **RAM total**       | 32 GB × 3 = 96 GB      | 32 GB × 3 = 96 GB              |
+| **Control**         | Total (root SSH)       | Parcial                        |
+| **Escalabilidad**   | Física (limitada)      | Alta (AWS Auto Scaling)        |
+
+> ⚡ **Notas**:
+> - Se asumió un consumo energético promedio de 200W por computadora.
+> - Tarifa eléctrica promedio: MXN$7.69/kWh.
+> - 160 horas de uso al mes por cada equipo.
+> - Tipo de instancia AWS: x2gd.large, 32 GB RAM, 100 GB SSD, 3 nodos.
 
 ### 📌 Interpretación
 
@@ -119,6 +129,8 @@ A continuación se presenta una comparativa económica y de rendimiento entre la
 - AWS permite escalabilidad y mantenimiento cero, pero su costo es recurrente y más alto.
 - El clúster local requiere un consumo energético moderado (~$600/mes), compensado por su poder de procesamiento.
 - **El control total sobre el entorno y la privacidad de datos** son ventajas clave del clúster físico frente a soluciones en la nube.
+
+Esta tabla muestra que, si bien AWS ofrece escalabilidad y facilidad de mantenimiento, una solución local es **más económica a largo plazo**, con control total sobre la infraestructura y costos previsibles.
 
 > ⚡ *Nuestra solución aprovecha al máximo el hardware disponible, garantizando potencia, autonomía y ahorro a largo plazo para tareas de paralelización masiva de imágenes.*
 
