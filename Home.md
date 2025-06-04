@@ -2,7 +2,7 @@
 
 ## ❓ Descripción general del proyecto
 
-Este proyecto consiste en la implementación de una solución de procesamiento de imágenes en paralelo, diseñada para ejecutarse en una granja de computadoras conectadas en red local. Se utilizan técnicas de computación paralela a través de MPI (Message Passing Interface) y OpenMP para distribuir la carga de trabajo entre múltiples nodos (equipos) y múltiples núcleos de CPU.
+Este proyecto presenta una solución distribuida para el procesamiento masivo de imágenes BMP, utilizando tecnologías de paralelización híbrida basadas en **MPI** (Message Passing Interface) para distribución entre nodos y **OpenMP** (Open Multi-Processing) para procesamiento multithread dentro de cada nodo. Diseñada para ejecutarse en una granja de computadoras conectadas en red local.
 
 El procesamiento se realiza sobre imágenes en formato BMP (bitmap), aplicando transformaciones como:
 
@@ -54,5 +54,8 @@ El proyecto está estructurado en los siguientes componentes:
 - ⚙️ [Metodología](Metodología)
 - 📊 [Resultados y análisis](Resultados)
 - ✅ [Conclusiones y aprendizajes](Conclusiones)
+
+**Repositorio del Código:**  
+[🔗 GitHub Parallelization Project](https://github.com/tu-usuario/parallelization)
 
 ←  | [Descripción →](Descripción)
