@@ -31,7 +31,31 @@ La solución fue diseñada bajo un enfoque de **procesamiento distribuido híbri
    - Espejo horizontal (escala de grises)
    - Espejo vertical (escala de grises)
 
-## 🔄 Proceso General
+## 🖥️ Interfaz Gráfica
+
+Se desarrolló una GUI con PyQt6, la cual permite:
+
+- Seleccionar carpeta de entrada
+- Especificar tamaño de kernel
+- Ejecutar el procesamiento vía botón con validaciones
+
+## 🔄 Flujo de Ejecución
+
+    A[Inicio] --> B[Lectura de argumentos (MPI Rank 0)]
+
+    B --> C[Broadcast de parámetros (MPI)]
+
+    C --> D[Distribución de imágenes entre procesos]
+
+    D --> E[Procesamiento por hilo (OpenMP)]
+
+    E --> F[Escritura de imágenes transformadas]
+
+    F --> G[Registro de métricas locales]
+
+    G --> H[Fin del proceso]
+
+## 🔄 Proceso Detallado
 
 La metodología seguida combina elementos de sistemas distribuidos, procesamiento en paralelo, y automatización de entornos virtuales. A continuación se detalla el flujo completo desde la configuración del entorno hasta la ejecución del procesamiento.
 
@@ -134,5 +158,12 @@ betoxalka-VirtualBox slots=2
 oskar-VirtualBox slots=2
 
 Esto indica que cada el nodo principal (master) tiene más carga que los esclavos, logrando un equilibrio entre potencia y trabajo.
+
+## 📎 Consideraciones Técnicas
+
+- Todas las máquinas virtuales fueron configuradas en red "solo-anfitrión"
+- Las IPs fueron asignadas manualmente vía netplan
+- El usuario mpiu1 tiene acceso común vía NFS compartido
+- Las imágenes BMP deben cumplir el estándar de 24 bits sin compresión
 
 [← Descripción](Descripción) | [Resultados →](Resultados)
