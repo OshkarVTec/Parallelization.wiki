@@ -1,10 +1,21 @@
 # 🎯 Descripción del problema
 
+El proyecto tiene como propósito construir una **granja de computadoras** capaz de realizar procesamiento masivo de imágenes en paralelo. Está inspirado en la necesidad empresarial de alternativas locales a soluciones de cómputo en la nube como AWS, priorizando un mejor **costo-beneficio** y menor dependencia externa.
+
+Las empresas emergentes requieren procesamiento de imágenes (como visión artificial, análisis satelital o digitalización) sin los costos elevados de soluciones empresariales. Este sistema muestra cómo 3 computadoras interconectadas pueden simular una arquitectura de procesamiento distribuido y obtener un rendimiento comparable a soluciones cloud.
+
 ## ⌛ Antecedentes
 
 Actualmente, se requiere de sistemas de almacenamiento y procesamiento de información que sean confiables, donde la razón costo beneficio, permita a las empresas mantenerse a la vanguardia sin problemas en operación y costo. Esto ha permitido el surgimiento de varias empresas a nivel mundial que ofrecen sus servicios de almacenamiento y procesamiento, siendo la de mayor preponderancia en el mercado, AWS. Sin embargo, para ciertas necesidades de empresas que comienzan operaciones o que sus necesidades no requieren del estado del arte en las características de los servicios básicos ofrecidos, se recomienda hacer uso de recursos locales de cómputo.
 
 Por este motivo, se plantea este reto donde se debe diseñar un sistema distribuido constituido por tres computadoras, capaz de procesar y almacenar información. Una de las tres computadoras es definida como el Master, mientras las otras dos son esclavos. Se define una carpeta compartida de la que se obtienen archivos de imagen en formato bmp y son procesadas en paralelo por los tres equipos que conforman el sistema distribuido. El sistema distribuido debe tener acciones a seguir en caso de que uno o dos de los esclavos fallen y repartir el trabajo entre los equipos que responden al llamado del Master.
+
+## 🎯 Objetivo General
+
+Desarrollar un sistema distribuido basado en **Ubuntu + MPI + OpenMP** capaz de:
+- Procesar más de 600 imágenes grandes (>3000 px)
+- Ejecutar 6 transformaciones por imagen
+- Aprovechar la capacidad de cómputo de múltiples equipos
 
 ## 🎯 Objetivos específicos
 
@@ -35,6 +46,14 @@ Este sistema permite aplicar transformaciones a imágenes BMP usando técnicas d
 Todo el proceso es controlado desde una GUI (interfaz gráfica) sencilla desarrollada en Python (PyQt6), y ejecutado de manera paralela mediante `mpiexec`.
 
 Procesar múltiples imágenes o aplicar efectos de post-procesamiento sobre archivos gráficos puede representar una carga alta para sistemas tradicionales. En lugar de depender exclusivamente de una computadora potente, proponemos una solución escalable y modular. Aprovechamos estos tres equipos de cómputo tipo "gamer", configurados como nodos de un pequeño cluster paralelo, lo que reduce costos y permite escalar fácilmente el procesamiento.
+
+### ⚙️ Infraestructura Simulada
+
+- **3 equipos virtuales** conectados mediante red Host-Only (emulando red local)
+- Comunicación mediante protocolo SSH y carpetas compartidas usando NFS
+- Paralelización distribuida controlada mediante archivo `machinefile`
+
+> _"mpirun -np 3 -f machinefile ./reto ./img 75"_
 
 ## 🔧 Supuestos de la solución
 
