@@ -47,7 +47,7 @@ Durante la ejecución del programa, se procesaron imágenes BMP usando 6 transfo
 
 ## 🔍 Métricas calculadas
 
-Archivo `calculate_total_time.py` estima:
+El programa estima:
 
 - Total de píxeles procesados: ✅
 - Bytes procesados por segundo: ✅
@@ -65,7 +65,7 @@ Los resultados fueron tomados del archivo `calculate_total_time.py`, usando la s
 | Instrucciones estimadas (x20)     | 2.544 x 10¹²                              |
 | Tiempo de ejecución total         | 1083.03 segundos                          |
 | **MIPS (millones de instrucciones por segundo)** | **2.35 x 10³**               |
-| **Bytes por segundo procesados**  | **1.17 x 10⁸ B/s**                        |
+| **Bytes por segundo procesados**  | **111.04 MB/s**                        |
 
 ## 📁 Ejemplo de Image07
 
@@ -83,15 +83,15 @@ betoxalka-VirtualBox slots=2
 oskar-VirtualBox slots=2
 ```
 
-Esto asignó una cantidad equitativa entre los equipos tomando en cuenta su potencia, pues el master es la computadora con mejor poder de procesamiento. Luego, cada nodo ejecutó múltiples hilos localmente usando el número óptimo determinado por `find_optimal_threads()`.
+Esto asignó una cantidad equitativa entre los equipos tomando en cuenta su potencia, pues el master es la computadora con mejor poder de procesamiento. Luego, cada nodo ejecutó múltiples hilos localmente usando 10 threads. Este número se eligió porque las máquinas virtuales utilizadas tenían poca capacidad, pero se puede aumentar con máquinas más potentes.`.
 
 ## 🔬 Comparación contra AWS
 
 |                     | Cluster Casero (3 PCs) | AWS EC2 (3 instancias)         |
 |---------------------|------------------------|--------------------------------|
 | **Costo inicial**   | MXN$35,157             | MXN$0                          |
-| **Costo mensual**   | MXN$738                | MXN$8,308                      |
-| **Costo anual**     | MXN$8,858              | MXN$99,696                     |
+| **Costo mensual**   | MXN$738                | MXN$8,333                      |
+| **Costo anual**     | MXN$8,858              | MXN$100,000                    |
 | **RAM total**       | 96 GB (32 GB c/u)      | 96 GB (32 GB c/u)              |
 | **Sistema Operativo** | Ubuntu 22.04         | Amazon Linux                   |
 | **Threads y Cores** | Variables según CPU    | 2 vCPU por instancia (6 total) |
@@ -108,8 +108,8 @@ A continuación se presenta una comparativa económica y de rendimiento entre la
 |                     | Cluster Casero (3 PCs) | AWS EC2 (3 instancias)         |
 |---------------------|------------------------|--------------------------------|
 | **Costo inicial**   | MXN$35,157             | MXN$0                          |
-| **Costo anual**     | MXN$8,858              | MXN$99,696                     |
-| **Costo en 6 años** | MXN$88,310             | MXN$599,000                    |
+| **Costo anual**     | MXN$1,323              | MXN$100,000                    |
+| **Costo en 1 año ** | MXN$36,480             | MXN$100,000                    |
 | **Sistema Operativo** | Ubuntu 22.04         | Amazon Linux                   |
 | **Threads y Cores** | Personalizable (x3)    | x2gd.large: 2 vCPU × 3         |
 | **RAM total**       | 32 GB × 3 = 96 GB      | 32 GB × 3 = 96 GB              |
@@ -118,16 +118,15 @@ A continuación se presenta una comparativa económica y de rendimiento entre la
 
 > ⚡ **Notas**:
 > - Se asumió un consumo energético promedio de 200W por computadora.
-> - Tarifa eléctrica promedio: MXN$7.69/kWh.
+> - Tarifa eléctrica promedio: MXN$1.06/kWh.
 > - 160 horas de uso al mes por cada equipo.
 > - Tipo de instancia AWS: x2gd.large, 32 GB RAM, 100 GB SSD, 3 nodos.
 
 ### 📌 Interpretación
 
 - A pesar del gasto inicial, el **clúster distribuido resulta más rentable** a largo plazo (ahorro estimado: **$8,000 MXN** en 6 años).
-- El rendimiento del clúster local alcanza **más del doble en MIPS** que la instancia EC2 analizada.
 - AWS permite escalabilidad y mantenimiento cero, pero su costo es recurrente y más alto.
-- El clúster local requiere un consumo energético moderado (~$600/mes), compensado por su poder de procesamiento.
+- El clúster local requiere un consumo energético moderado, compensado por su poder de procesamiento.
 - **El control total sobre el entorno y la privacidad de datos** son ventajas clave del clúster físico frente a soluciones en la nube.
 
 Esta tabla muestra que, si bien AWS ofrece escalabilidad y facilidad de mantenimiento, una solución local es **más económica a largo plazo**, con control total sobre la infraestructura y costos previsibles.
@@ -136,14 +135,13 @@ Esta tabla muestra que, si bien AWS ofrece escalabilidad y facilidad de mantenim
 
 ### 🧠 Análisis:
 
-- **El clúster distribuido supera en MIPS a la instancia de AWS**, gracias a la frecuencia superior de sus CPUs físicos y el procesamiento paralelo.
 - **El costo energético** y la necesidad de espacio físico lo hacen menos eficiente en términos de escalabilidad, aunque ideal para procesamiento intensivo local sin depender de la nube, además de que puede mostrar un ahorro significativo de recursos a largo plazo.
 
 ## ⚡ Escalabilidad y eficiencia
 
 - La eficiencia está directamente relacionada con la frecuencia del reloj, la cantidad de hilos/hardware disponibles y el paralelismo implementado.
 - **A mayor kernel_size, mayor latencia**, pero también mejor carga de prueba para evaluar potencia bruta.
-- **Se observó un escalado lineal casi perfecto** al incrementar el número de máquinas.
+- **Se observó una mejora en procesamiento** al incrementar el número de máquinas.
 
 ## 🧪 Condiciones del experimento
 
@@ -156,7 +154,7 @@ Esta tabla muestra que, si bien AWS ofrece escalabilidad y facilidad de mantenim
 | Variable esperada                | Resultado obtenido                         | Coincide                  |
 |----------------------------------|--------------------------------------------|---------------------------|
 | División equitativa de imágenes  | ✔ Cada nodo procesó porciones iguales     | ✔                         |
-| Multiproceso por imagen	   | ✔ Cada nodo usó todos sus hilos           | ✔                         |
+| Multiproceso por imagen	   | ✔ Cada nodo usó procesó los hilos especificados por imágen           | ✔                         |
 | Archivos generados correctamente | ✔ Todas las variantes por imagen	        | ✔                         |
 | Escalabilidad lineal	           | Parcialmente	               	        | ⚠️ (limitada por red/NFS) |
 
@@ -166,9 +164,5 @@ Esta tabla muestra que, si bien AWS ofrece escalabilidad y facilidad de mantenim
 - Archivos muy grandes (alta resolución) aumentan el uso de memoria y swap.
 - Manejo de imágenes no estándar (sin formato .bmp válido) no es tolerante a errores.
 - Latencia en las computadoras.
-
-## 🧠 Optimización
-
-El sistema automáticamente determina el número óptimo de hilos (`find_optimal_threads()`), logrando mejor uso de recursos.
 
 [← Metodología](Metodología) | [Conclusiones →](Conclusiones)
