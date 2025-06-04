@@ -96,10 +96,36 @@ Esto asignó una cantidad equitativa entre los equipos tomando en cuenta su pote
 | Consumo eléctrico                | Bajo (~70W)            | Alto (~150W x3)             |
 | MIPS (estimado)                  | ~1.1 x 10³             | **2.35 x 10³**              |
 
+## 🔍 Comparativa a 6 años: Clúster Local vs AWS
+
+A continuación se presenta una comparativa económica y de rendimiento entre la infraestructura propuesta basada en 3 computadoras locales (cluster distribuido) y una instancia EC2 tipo `c5.xlarge` en Amazon Web Services, evaluando su comportamiento y costo a lo largo de 6 años.
+
+| Concepto                               | Clúster Local (3 PCs Gaming)                        | AWS EC2 (Instancia c5.xlarge)                      |
+|----------------------------------------|-----------------------------------------------------|----------------------------------------------------|
+| **Costo inicial (hardware/software)**  | $35,157 MXN (3 PCs)                                 | $0 (modelo bajo demanda)                          |
+| **Costo mensual**                      | $0 software + $600 MXN energía aprox.               | ~$1,200 MXN mensuales (instancia + EBS base)     |
+| **Costo anual (sin amortización)**     | $7,200 MXN (energía)                                | $14,400 MXN                                       |
+| **Costo total en 6 años**              | **$35,157 + (6 × 7,200) = $78,357 MXN**              | **6 × 14,400 = $86,400 MXN**                      |
+| **MIPS estimado**                      | ~2,350 MIPS reales                                  | ~850–1,000 MIPS virtualizados                     |
+| **Consumo energético estimado**        | ~675W totales x 8 h/día                             | 95–120W virtualizado en servidor compartido       |
+| **kWh mensual aprox. (local)**         | (675W × 8 h × 30 días) ÷ 1000 = **162 kWh/mes**      | No disponible (cloud abstracta)                   |
+| **Costo energético en 6 años**         | 162 × 12 × 6 = **11,664 kWh ≈ $43,200 MXN**          | Incluido en costo mensual                        |
+| **Costo total real de operación**      | $35,157 (inicial) + $43,200 (energía) = **$78,357**  | $86,400 (sólo suscripción)                        |
+
+### 📌 Interpretación
+
+- A pesar del gasto inicial, el **clúster distribuido resulta más rentable** a largo plazo (ahorro estimado: **$8,000 MXN** en 6 años).
+- El rendimiento del clúster local alcanza **más del doble en MIPS** que la instancia EC2 analizada.
+- AWS permite escalabilidad y mantenimiento cero, pero su costo es recurrente y más alto.
+- El clúster local requiere un consumo energético moderado (~$600/mes), compensado por su poder de procesamiento.
+- **El control total sobre el entorno y la privacidad de datos** son ventajas clave del clúster físico frente a soluciones en la nube.
+
+> ⚡ *Nuestra solución aprovecha al máximo el hardware disponible, garantizando potencia, autonomía y ahorro a largo plazo para tareas de paralelización masiva de imágenes.*
+
 ### 🧠 Análisis:
 
 - **El clúster distribuido supera en MIPS a la instancia de AWS**, gracias a la frecuencia superior de sus CPUs físicos y el procesamiento paralelo.
-- **El costo energético** y la necesidad de espacio físico lo hacen menos eficiente en términos de escalabilidad, aunque ideal para procesamiento intensivo local sin depender de la nube.
+- **El costo energético** y la necesidad de espacio físico lo hacen menos eficiente en términos de escalabilidad, aunque ideal para procesamiento intensivo local sin depender de la nube, además de que puede mostrar un ahorro significativo de recursos a largo plazo.
 
 ## ⚡ Escalabilidad y eficiencia
 
