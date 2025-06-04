@@ -6,14 +6,13 @@ El presente proyecto demostró la viabilidad y eficiencia de aplicar técnicas d
 
 - La combinación de **paralelismo a nivel de procesos (MPI)** y **paralelismo a nivel de hilos (OpenMP)** permite **maximizar el uso de recursos físicos** y mejorar significativamente el rendimiento.
 - La implementación de un **pipeline de transformación de imágenes** permitió probar múltiples patrones de acceso a memoria y procesamiento matemático con gran carga computacional.
-- La optimización dinámica del número de hilos con `find_optimal_threads()` mejoró la adaptabilidad de la solución a cada nodo.
 - Distribución de tareas eficiente: El uso de MPI para distribuir archivos entre nodos, combinado con OpenMP para paralelizar el procesamiento de cada imagen, demostró ser una arquitectura efectiva para sistemas distribuidos.
 - Aprovechamiento del hardware: Logramos explotar el potencial de múltiples núcleos en cada equipo participante, reduciendo significativamente el tiempo de ejecución comparado con una solución secuencial.
 - Sincronización y NFS: El uso de un sistema de archivos compartido como NFS facilitó la centralización de insumos y resultados, pero también introdujo ligeros cuellos de botella en acceso simultáneo.
 
 ## 🚀 Impacto del paralelismo
 
-- Se procesaron más de **127 mil millones de píxeles** en menos de 20 minutos, superando los valores estimados de una instancia de AWS de tipo c5.xlarge.
+- Se procesaron más de **127 mil millones de píxeles** en menos de 20 minutos.
 - La eficiencia fue notablemente mayor gracias a la **alta frecuencia de reloj** y la disponibilidad de **CPU reales** por nodo.
 - El clúster mostró una **buena escalabilidad horizontal**, manteniendo coherencia en tiempos de ejecución al distribuir la carga de trabajo.
 
