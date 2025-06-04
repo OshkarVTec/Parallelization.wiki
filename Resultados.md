@@ -87,22 +87,6 @@ Esto asignó una cantidad equitativa entre los equipos tomando en cuenta su pote
 
 ## 🔬 Comparación contra AWS
 
-|                     | Cluster Casero (3 PCs) | AWS EC2 (3 instancias)         |
-|---------------------|------------------------|--------------------------------|
-| **Costo inicial**   | MXN$35,157             | MXN$0                          |
-| **Costo mensual**   | MXN$738                | MXN$8,333                      |
-| **Costo anual**     | MXN$8,858              | MXN$100,000                    |
-| **RAM total**       | 96 GB (32 GB c/u)      | 96 GB (32 GB c/u)              |
-| **Sistema Operativo** | Ubuntu 22.04         | Amazon Linux                   |
-| **Threads y Cores** | Variables según CPU    | 2 vCPU por instancia (6 total) |
-| **Almacenamiento**  | SSD 1TB por PC         | 100 GB EBS por instancia       |
-| **Control Total**   | Sí (acceso root)       | Parcial (según permisos AWS)   |
-| **Escalabilidad**   | Limitada físicamente   | Alta (Auto Scaling disponible) |
-
-> Esta comparación permite observar que, aunque AWS evita costos iniciales, en el corto plazo representa una inversión mensual más alta. En cambio, el clúster local implica una mayor inversión al inicio, pero ofrece un costo operativo mensual considerablemente menor.
-
-## 🔍 Comparativa a 1 año: Clúster Local vs AWS
-
 A continuación se presenta una comparativa económica y de rendimiento entre la infraestructura propuesta basada en 3 computadoras locales (cluster distribuido) y una instancia EC2 tipo `c5.xlarge` en Amazon Web Services, evaluando su comportamiento y costo a lo largo de 1 año.
 
 |                     | Cluster Casero (3 PCs) | AWS EC2 (3 instancias)         |
